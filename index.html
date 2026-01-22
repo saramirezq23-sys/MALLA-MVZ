@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Malla Curricular - Medicina Veterinaria y Zootecnia</title>
+<style>
+    body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f7fb;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .malla {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+    }
+
+    .ciclo {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 15px;
+        min-width: 280px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+
+    .ciclo h2 {
+        text-align: center;
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #4a6fa5;
+    }
+
+    .curso {
+        background: #e9eef6;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        position: relative;
+        transition: 0.2s;
+    }
+
+    .curso:hover {
+        background: #dde6f3;
+    }
+
+    .curso.aprobado {
+        background: #c8e6c9;
+        text-decoration: line-through;
+    }
+
+    .curso.bloqueado {
+        background: #f2f2f2;
+        color: #999;
+        cursor: not-allowed;
+    }
+
+    .curso.bloqueado:hover::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 0;
+        bottom: 110%;
+        background: #333;
+        color: #fff;
+        padding: 6px 8px;
+        font-size: 12px;
+        border-radius: 6px;
+        white-space: pre-line;
+        width: 260px;
+        z-index: 10;
+    }
+
+    .creditos {
+        font-size: 12px;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+<h1>Malla Curricular – Medicina Veterinaria y Zootecnia</h1>
+
+<div class="malla" id="malla"></div>
+
+<script>
+const cursos = [
+    {id:"Quimica", nombre:"Química", c:5, ciclo:"Ciclo 1"},
+    {id:"Matematica", nombre:"Matemática", c:3, ciclo:"Ciclo 1"},
+    {id:"Lengua", nombre:"Lengua y Comunicación", c:3, ciclo:"Ciclo 1"},
+    {id:"IntroMVZ", nombre:"Introducción a la Med Vet Zoo", c:2, ciclo:"Ciclo 1"},
+    {id:"Desempeno", nombre:"Desempeño Universitario", c:2, ciclo:"Ciclo 1"},
+    {id:"Biologia", nombre
